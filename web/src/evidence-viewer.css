@@ -1,0 +1,145 @@
+.ev-launch {
+  display: block;
+  width: 100%;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  cursor: zoom-in;
+  text-align: left;
+}
+.ev-launch img {
+  display: block;
+}
+.ev-launch span {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: var(--forest);
+  color: white;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  font-size: var(--t-tiny);
+  font-weight: 600;
+}
+dialog.ev-viewer {
+  padding: 0;
+  box-sizing: border-box;
+  width: min(1320px, calc(100vw - 48px));
+  height: min(960px, calc(100svh - 48px));
+  max-height: calc(100svh - 48px);
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--control);
+  border-radius: var(--radius-md);
+}
+dialog.ev-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+dialog.ev-viewer::backdrop {
+  background: rgb(10 23 21 / 0.83);
+}
+.ev-head,
+.ev-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--surface);
+}
+.ev-head > div,
+.ev-controls > div {
+  min-width: 0;
+}
+.ev-head h2 {
+  margin: 0;
+  font-size: var(--t-lg);
+  overflow-wrap: anywhere;
+}
+.ev-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.11em;
+  color: var(--muted);
+  font-weight: 700;
+  margin: 0 0 3px;
+}
+.ev-controls {
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.ev-controls small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--t-tiny);
+}
+.ev-actions,
+.ev-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ev-nav .button {
+  width: 42px;
+  justify-content: center;
+}
+.ev-stage {
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  background: var(--paper);
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.ev-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.ev-stage.ev-natural {
+  display: block;
+}
+.ev-stage.ev-natural img {
+  max-width: none;
+  max-height: none;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+}
+@media (max-width: 580px) {
+  dialog.ev-viewer {
+    width: calc(100vw - 16px);
+    height: calc(100svh - 24px);
+    max-height: calc(100svh - 24px);
+  }
+  .ev-head,
+  .ev-controls {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .ev-actions {
+    flex-wrap: wrap;
+  }
+  .ev-controls .button {
+    min-height: 40px;
+  }
+  .ev-controls > div:first-child {
+    flex: 1 0 100%;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+}
+
+/* Accessible mark over the genuine image in either color scheme. */
+.ev-launch span { background: var(--accent); color: var(--accent-ink); }
+.ev-viewer .ev-controls .button, .ev-viewer .ev-nav .button { min-height: 44px; min-width: 44px; }

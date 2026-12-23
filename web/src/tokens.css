@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light;
+  --paper: oklch(98% 0.009 90);
+  --surface: oklch(100% 0 0);
+  --ink: oklch(23% 0.022 170);
+  --muted: oklch(43% 0.023 166);
+  --line: oklch(88% 0.013 148);
+  --control: oklch(66% 0.025 163);
+  --forest: oklch(29% 0.048 166);
+  --forest-deep: oklch(25% 0.043 166);
+  --accent: oklch(37% 0.075 163);
+  --mint: oklch(94% 0.034 153);
+  --mint-text: oklch(32% 0.064 166);
+  --rail-ink: oklch(95% 0.012 148);
+  --rail-dim: oklch(79% 0.03 153);
+  --rail-hover: oklch(35% 0.044 164);
+  --rail-line: oklch(42% 0.047 165);
+  --signal: oklch(88% 0.11 134);
+  --signal-ink: oklch(28% 0.037 153);
+  --warn-bg: oklch(95% 0.035 86);
+  --warn-ink: oklch(38% 0.067 59);
+  --fail-bg: oklch(97% 0.019 36);
+  --fail-ink: oklch(39% 0.12 28);
+  --neutral-bg: oklch(95% 0.012 160);
+  --focus: oklch(47% 0.16 253);
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --radius-sm: 5px;
+  --radius-md: 9px;
+  --radius-lg: 14px;
+  --t-tiny: 0.78rem;
+  --t-sm: 0.88rem;
+  --t-base: 1rem;
+  --t-lg: 1.24rem;
+  --t-title: clamp(1.95rem, 3vw, 3rem);
+  --t-stat: clamp(1.65rem, 2.8vw, 2.65rem);
+}
+
+/* Existing forest family: keep light surfaces and derive the dark variant. */
+:root {
+  --accent-ink: oklch(98% 0.006 150);
+  --accent-hover: oklch(31% 0.075 163);
+  --surface-shadow: oklch(23% 0.022 170 / .12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: oklch(18% 0.012 163);
+    --surface: oklch(22% 0.014 163);
+    --ink: oklch(94% 0.011 148);
+    --muted: oklch(73% 0.025 163);
+    --line: oklch(35% 0.019 163);
+    --control: oklch(60% 0.031 163);
+    --forest: oklch(87% 0.067 153);
+    --forest-deep: oklch(20% 0.034 166);
+    --accent: oklch(78% 0.095 155);
+    --accent-ink: oklch(19% 0.025 161);
+    --accent-hover: oklch(84% 0.083 155);
+    --mint: oklch(32% 0.048 163);
+    --mint-text: oklch(90% 0.067 153);
+    --rail-ink: oklch(95% 0.012 148);
+    --rail-dim: oklch(79% 0.03 153);
+    --rail-hover: oklch(31% 0.044 164);
+    --rail-line: oklch(37% 0.047 165);
+    --signal: oklch(88% 0.11 134);
+    --signal-ink: oklch(25% 0.037 153);
+    --warn-bg: oklch(32% 0.04 80);
+    --warn-ink: oklch(91% 0.062 86);
+    --fail-bg: oklch(31% 0.06 29);
+    --fail-ink: oklch(91% 0.053 36);
+    --neutral-bg: oklch(27% 0.017 163);
+    --focus: oklch(82% 0.11 249);
+    --surface-shadow: oklch(6% 0.01 170 / .4);
+  }
+}

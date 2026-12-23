@@ -1,0 +1,281 @@
+/* Hallmark · bounded component pass · quiet reading desk · forest system retained
+ * pre-emit critique: P4 H5 E4 S4 R5 V4
+ */
+:is(.simple-detail, .simple-ask, .simple-import, .simple-edit).dialog {
+  border-color: var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 64px var(--surface-shadow);
+  scrollbar-gutter: stable;
+}
+:is(.simple-detail, .simple-ask, .simple-import, .simple-edit) .dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+  padding-block: var(--space-5);
+}
+:is(.simple-detail, .simple-ask, .simple-import, .simple-edit) .dialog-head h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+:is(.simple-detail, .simple-ask, .simple-import, .simple-edit)
+  .dialog-head
+  .icon-button {
+  width: 40px;
+  min-height: 40px;
+  border-color: transparent;
+  color: var(--muted);
+}
+:is(.simple-ask, .simple-import, .simple-edit) .config-form {
+  gap: var(--space-5);
+}
+:is(.simple-ask, .simple-import, .simple-edit)
+  .config-form
+  input:not([type="checkbox"]):not([type="file"]),
+:is(.simple-ask, .simple-import, .simple-edit) .config-form textarea,
+:is(.simple-ask, .simple-import, .simple-edit) .config-form select {
+  border-color: var(--line);
+  border-radius: var(--radius-md);
+  min-height: 44px;
+}
+:is(.simple-ask, .simple-import, .simple-edit) .config-form input:focus-visible,
+:is(.simple-ask, .simple-import, .simple-edit)
+  .config-form
+  textarea:focus-visible,
+:is(.simple-ask, .simple-import, .simple-edit)
+  .config-form
+  select:focus-visible {
+  border-color: var(--focus);
+}
+:is(.simple-ask, .simple-import, .simple-edit) .config-form .actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--surface);
+  margin: 0 calc(-1 * var(--space-6)) calc(-1 * var(--space-5));
+  padding: var(--space-3) var(--space-6) var(--space-5);
+}
+:is(.simple-ask, .simple-import, .simple-edit) .actions .button {
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  white-space: normal;
+}
+:is(.simple-ask, .simple-import, .simple-edit) .simple-hint {
+  font-size: var(--t-sm);
+  color: var(--muted);
+  line-height: 1.6;
+}
+.simple-ask .simple-flow {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--neutral-bg);
+  border-radius: var(--radius-md);
+}
+.simple-ask .simple-flow p {
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+.simple-ask .ask-route {
+  margin-top: var(--space-1);
+}
+.simple-ask .ask-route .button {
+  min-height: 44px;
+  white-space: normal;
+  border-color: var(--line);
+}
+.simple-import fieldset.import-fields {
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.simple-import .import-fields legend {
+  font-size: var(--t-base);
+  font-weight: 700;
+  color: var(--forest);
+  padding: 0 0 var(--space-3);
+}
+.simple-import .import-grid {
+  gap: var(--space-4) var(--space-5);
+}
+.simple-import .source-help {
+  margin: 0;
+  font-size: var(--t-sm);
+}
+.simple-import .simple-section-title {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-4);
+  color: var(--forest);
+  margin-bottom: calc(-1 * var(--space-2));
+}
+.simple-import .simple-upload {
+  padding: var(--space-4);
+  background: var(--paper);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--control);
+  font-weight: 650;
+}
+.simple-import .simple-upload input[type="file"] {
+  border: 0;
+  background: transparent;
+  padding: var(--space-2) 0;
+  margin: 0;
+  font-size: var(--t-sm);
+}
+.simple-import .simple-upload input::file-selector-button {
+  font: inherit;
+  font-weight: 620;
+  color: var(--forest);
+  border: 1px solid var(--control);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+  margin-right: var(--space-2);
+}
+.simple-import .import-consent {
+  padding: var(--space-3);
+  background: var(--neutral-bg);
+  border-radius: var(--radius-md);
+}
+.simple-detail .detail-content {
+  gap: var(--space-5);
+  color: var(--ink);
+}
+.simple-detail .details-meta {
+  font-size: var(--t-sm);
+  gap: var(--space-2) var(--space-3);
+}
+.simple-detail .detail-content > .notice {
+  background: transparent;
+  border: 0;
+  border-left: 2px solid var(--control);
+  padding: 0 var(--space-3);
+  border-radius: 0;
+  color: var(--muted);
+}
+.simple-detail .detail-box {
+  border: none;
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  background: var(--paper);
+}
+.simple-detail .detail-box h3 {
+  font-size: var(--t-tiny);
+  color: var(--muted);
+  font-weight: 600;
+}
+.simple-detail .detail-box .prompt-text {
+  white-space: pre-wrap;
+  font-size: 1.08rem;
+  font-weight: 620;
+  line-height: 1.55;
+  margin: var(--space-2) 0 var(--space-3);
+}
+.simple-detail .detail-line {
+  font-size: var(--t-sm);
+  gap: var(--space-2) var(--space-4);
+}
+.simple-detail .source-help {
+  margin: calc(-1 * var(--space-3)) 0 0;
+  display: flex;
+  gap: var(--space-2) var(--space-3);
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.simple-detail .source-help a {
+  font-weight: 650;
+}
+.simple-detail .detail-content section > h3 {
+  margin-bottom: var(--space-3);
+  color: var(--forest);
+}
+.simple-detail .simple-findings .rows li {
+  padding-block: var(--space-3);
+  gap: var(--space-2);
+}
+.simple-detail .simple-findings .rows q {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.simple-detail .simple-findings .rank {
+  align-self: start;
+  background: var(--mint);
+  color: var(--mint-text);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+}
+.simple-detail .simple-answer .answer {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  font-size: var(--t-base);
+  line-height: 1.66;
+}
+.simple-detail .simple-gallery .evidence {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.simple-detail .simple-gallery .evidence img {
+  height: 176px;
+}
+.simple-detail .simple-gallery figcaption {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: var(--t-tiny);
+  padding-top: var(--space-1);
+  overflow-wrap: anywhere;
+}
+.simple-detail .simple-details {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
+  font-size: var(--t-sm);
+}
+.simple-detail .simple-details summary {
+  font-weight: 650;
+}
+.simple-detail .simple-details-body {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+}
+.simple-detail .simple-details-body h4 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--t-sm);
+  color: var(--ink);
+}
+.simple-detail .simple-hash-list {
+  padding-left: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+.simple-detail .simple-hash-list code {
+  display: block;
+}
+@media (max-width: 540px) {
+  :is(.simple-detail, .simple-ask, .simple-import, .simple-edit)
+    .dialog-head
+    .icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  :is(.simple-ask, .simple-import, .simple-edit) .config-form .actions {
+    margin-inline: calc(-1 * var(--space-4));
+    margin-bottom: calc(-1 * var(--space-4));
+    padding: var(--space-3) var(--space-4);
+  }
+  .simple-detail .simple-gallery .evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .simple-detail .simple-gallery .evidence img {
+    height: auto;
+    max-height: 235px;
+  }
+  .simple-ask .ask-route {
+    display: grid;
+  }
+}

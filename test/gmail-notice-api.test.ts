@@ -1,0 +1,37 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { startApp } from "../server/app.ts";
+const cli=(port:number,action:string,id:string,b?:unknown)=>new Promise<any>((ok,no)=>{
+ const p=spawn(process.execPath,["scripts/dot-job.mjs",action,id],{env:{AVM_PORT:String(port),AVM_PORTABLE_TEST:"1"},stdio:["pipe","pipe","pipe"]});
+ let out="";p.stdout.on("data",s=>out+=s);p.once("error",no);p.once("close",code=>{if(code!==0){ok({ok:false});return;}try{ok(JSON.parse(out));}catch(e){no(e);}});p.stdin.end(b===undefined?undefined:JSON.stringify(b));
+});
+test("Dotmail notification is separately scoped and claimed at most once across parallel workers / process restart",async t=>{
+ const dir=mkdtempSync(join(tmpdir(),"avm-notice-event-"));writeFileSync(join(dir,"index.html"),"local");const file=join(dir,"db");
+ let calls=0,ready=false,reply:"submitted"|"uncertain"="submitted",apple=0;
+ const opts={port:0,file,webDir:dir,gmailDotNotice:{connected:()=>ready,check:async()=>({ready:true,code:"READY",stage:"GMAIL_DOT_NOTICE_SMTP_AUTH"}),send:async(j:{id:string;message:string})=>{calls++;assert.match(j.message,new RegExp("^AVMN1 JOB="+j.id+" CHECK=[a-f0-9]{64}$"));return {state:reply}}},dotMailConfig:{enabled:true as const,ownerVerified:true as const,transport:"apple-mail" as const,sender:"old@example.invalid"},dotMailTransport:async()=>{apple++;return {state:"submitted" as const}}};
+ let app=await startApp(opts);t.after(async()=>{await app.close();rmSync(dir,{recursive:true,force:true})});
+ const cookie=(await fetch(app.origin)).headers.get("set-cookie")!.split(";")[0];const h={cookie,origin:app.origin,"content-type":"application/json","X-AVM-Request":"local"};
+ const b={transport:"gmail-dot-notice",platform:"claude",promptText:"Yerel kayıt, e-postada olmamalı.",accountLabel:"Şirket",confirmSend:true,requestKey:randomUUID()};
+ const post=(url:string,obj:unknown)=>fetch(app.origin+"/api/dot-jobs/"+url,{method:"POST",headers:h,body:JSON.stringify(obj)});
+ assert.equal((await post("mail",b)).status,503);assert.equal(calls,0);ready=true;
+ assert.equal((await post("mail",{...b,to:"example@gmail.com"})).status,400);assert.equal(calls,0);
+ const result=await (await post("mail",b)).json(),id=result.job.id;const replay=await (await post("mail",b)).json();assert.equal(replay.job.id,id);assert.equal(replay.mailBody,result.mailBody);assert.equal(calls,1);
+ const get=(await cli(app.port,"get",id)).job;assert.equal(get.mailTransport,"gmail-dot-notice");assert.equal(get.mailSource,"gmail-dot-notice");assert.equal(get.mailFrom,"avm.qa.owner.000000000@gmail.com");assert.equal(get.mailTo,"avm-qa.invalid@dotmail.com");assert.equal(get.mailSubject,"AVM GMAIL NOTICE "+id);assert.equal(get.mailBody,result.mailBody);assert.equal(get.mailStatus,"submitted");
+ assert.equal((await post("mail",{...b,transport:"apple-mail"})).status,409);assert.equal(apple,0);assert.equal((await post(id+"/complete",{})).status,409);
+ assert.equal((await cli(app.port,"claim",id,{mailMarker:"a".repeat(64),mailTransport:"gmail-dot-notice"})).ok,false);
+ assert.equal((await cli(app.port,"claim",id,{mailMarker:get.mailMarker})).ok,false);assert.equal((await cli(app.port,"claim",id,{mailMarker:get.mailMarker,mailTransport:"gmail-self"})).ok,false);
+ assert.equal((await post("mail",{...b,to:"other@example.invalid"})).status,400);assert.equal(calls,1);
+ const claims=await Promise.all(Array.from({length:6},()=>cli(app.port,"claim",id,{mailMarker:get.mailMarker,mailTransport:"gmail-dot-notice"})));
+ assert.equal(claims.filter(x=>x.ok&&x.claimed===true).length,1);assert.equal(claims.filter(x=>x.ok&&x.claimed===false).length,5);
+ const row=await cli(app.port,"get",id);assert.ok(row.job.claimedAt);assert.equal(row.job.status,"pending");assert.equal(app.store.one("SELECT count(*) n FROM gmail_self_claims")?.n,1);
+ const old=await(await post("mail",{...b,transport:"apple-mail",requestKey:randomUUID()})).json();assert.equal((await cli(app.port,"claim",old.job.id,{mailMarker:old.mailMarker,mailTransport:"gmail-dot-notice"})).ok,false);
+ reply="uncertain";const unknown=await(await post("mail",{...b,requestKey:randomUUID()})).json();assert.equal((await cli(app.port,"claim",unknown.job.id,{mailMarker:unknown.mailMarker,mailTransport:"gmail-dot-notice"})).ok,false);
+ await app.close();app=await startApp(opts);const after=await cli(app.port,"claim",id,{mailMarker:get.mailMarker,mailTransport:"gmail-dot-notice"});assert.equal(after.claimed,false);assert.equal(after.job.claimedAt,row.job.claimedAt);
+ assert.equal((await cli(app.port,"block",id,{reason:"Erişim yok"})).job.status,"blocked");assert.equal((await cli(app.port,"claim",id,{mailMarker:get.mailMarker,mailTransport:"gmail-dot-notice"})).claimed,false);
+ assert.equal(calls,2);assert.equal(apple,1);
+});

@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.data/
+.tmp/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Private deployment state
+secrets/
+backups/
+profiles/
+*.sqlite*
+*.tar.gz
+*.zip
+private/

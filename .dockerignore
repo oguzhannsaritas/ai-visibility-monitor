@@ -1,0 +1,29 @@
+# Deny by default. Never send local databases, screenshots, browser state, secrets,
+# dotenv files, node_modules or the user's architecture document to a build.
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!tsconfig.json
+!runner/
+!runner/*.ts
+!server/
+!server/*.ts
+!server/*.sql
+!web/
+!web/index.html
+!web/*.ts
+!web/src/
+!web/src/**
+!web/public/
+!web/public/**
+!deploy/
+!deploy/entrypoint.sh
+!deploy/backup.mjs
+!deploy/restore.mjs
+!deploy/remove-fixture.mjs
+**/.DS_Store
+**/.env*
+**/*.pem
+**/*.key
+**/secrets/

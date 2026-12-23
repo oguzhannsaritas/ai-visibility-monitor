@@ -1,0 +1,51 @@
+{
+  "name": "ai-visibility-monitor",
+  "private": true,
+  "version": "0.10.1",
+  "type": "module",
+  "description": "Gerçek tarayıcı kanıtı ile yerel AI marka görünürlüğü pilotu",
+  "engines": {
+    "node": ">=24.14"
+  },
+  "scripts": {
+    "build": "vite build --config web/vite.config.ts",
+    "start": "node --disable-warning=ExperimentalWarning server/main.ts",
+    "dev": "npm run build && npm start",
+    "test": "AVM_PORTABLE_TEST=1 node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm test && npm run build",
+    "e2e": "npm run build && AVM_PORTABLE_TEST=1 node --disable-warning=ExperimentalWarning scripts/e2e.ts",
+    "e2e:cloud": "npm run build && AVM_PORTABLE_TEST=1 AVM_E2E_MODE=cloud node --disable-warning=ExperimentalWarning scripts/e2e.ts",
+    "e2e:real": "npm run build && AVM_PORTABLE_TEST=1 node --disable-warning=ExperimentalWarning scripts/e2e-real.ts",
+    "e2e:real:cloud": "npm run build && AVM_PORTABLE_TEST=1 AVM_E2E_MODE=cloud node --disable-warning=ExperimentalWarning scripts/e2e-real.ts",
+    "e2e:dot": "npm run build && AVM_PORTABLE_TEST=1 node --disable-warning=ExperimentalWarning scripts/e2e-dot.ts",
+    "e2e:dot-mail": "npm run build && AVM_PORTABLE_TEST=1 AVM_E2E_MOCK_MAIL=1 node --disable-warning=ExperimentalWarning scripts/e2e-dot.ts",
+    "graph:connect": "node --disable-warning=ExperimentalWarning scripts/graph-connect.ts",
+    "e2e:graph": "npm run build && AVM_PORTABLE_TEST=1 AVM_E2E_MOCK_GRAPH=1 node --disable-warning=ExperimentalWarning scripts/e2e-dot.ts",
+    "gmail:connect": "node --disable-warning=ExperimentalWarning scripts/gmail-connect.ts",
+    "e2e:gmail": "npm run e2e:gmail-self",
+    "gmail-self:connect": "node --disable-warning=ExperimentalWarning scripts/gmail-self-connect.ts",
+    "e2e:gmail-self": "npm run build && AVM_PORTABLE_TEST=1 AVM_E2E_MOCK_GMAIL_SELF=1 node --disable-warning=ExperimentalWarning scripts/e2e-dot.ts",
+    "e2e:gmail-notice": "AVM_PORTABLE_TEST=1 AVM_E2E_MOCK_GMAIL_NOTICE=1 node --disable-warning=ExperimentalWarning scripts/e2e-dot.ts",
+    "configure": "node --disable-warning=ExperimentalWarning scripts/configure.ts",
+    "test:ui": "AVM_PORTABLE_TEST=1 AVM_UI_SMOKE_MEMORY=1 node web/ui-smoke.mjs",
+    "test:evidence": "AVM_PORTABLE_TEST=1 node web/evidence-smoke.mjs"
+  },
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "nodemailer": "11.1.0",
+    "playwright-core": "^1.57.0",
+    "pngjs": "^7.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  }
+}

@@ -1,0 +1,55 @@
+name: ai-visibility-monitor
+services:
+  monitor:
+    image: ai-visibility-monitor:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    ports:
+      - "127.0.0.1:4317:4317"
+    environment:
+      NODE_ENV: production
+      AVM_MODE: cloud
+      AVM_BIND_HOST: "0.0.0.0"
+      PORT: "4317"
+      AVM_CLOUD_USER: operator
+      AVM_PASSWORD_FILE: /run/secrets/avm_password
+      AVM_DATA_DIR: /var/lib/avm/data
+      AVM_PROFILE_DIR: /var/lib/avm/profiles
+      AVM_CHROME_PATH: /usr/bin/chromium
+    volumes:
+      - avm_data:/var/lib/avm/data
+      - avm_profiles:/var/lib/avm/profiles
+    secrets:
+      - avm_password
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=256m,mode=1777
+    shm_size: 512m
+    cpus: 2
+    mem_limit: 1536m
+    pids_limit: 384
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4317/health',{signal:AbortSignal.timeout(2500)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 4s
+      start_period: 20s
+      retries: 3
+volumes:
+  avm_data: {}
+  avm_profiles: {}
+secrets:
+  avm_password:
+    file: "${AVM_PASSWORD_FILE_ON_HOST:-./secrets/operator-password.txt}"

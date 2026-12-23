@@ -1,0 +1,402 @@
+/* Hallmark · component: request workspace · genre: modern-minimal · theme: existing forest
+ * states: default · hover · focus · active · disabled · loading · error · success
+ * pre-emit critique: P5 H5 E4 S5 R5 V4
+ * All colours and fonts inherit AVM's existing design tokens.
+ */
+.dot-simple .dot-request-panel,
+.dot-simple .dot-receipt-panel {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.dot-simple .dot-request-panel .block-head,
+.dot-simple .dot-receipt-panel .block-head {
+  margin: 0;
+}
+
+.dot-simple .block-head p {
+  overflow-wrap: anywhere;
+}
+
+.dot-simple .config-form > *,
+.dot-simple .dot-advanced-body > * {
+  min-width: 0;
+}
+
+.dot-simple .config-form label,
+.dot-simple .dot-connection-controls label {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  min-width: 0;
+  font-size: var(--t-sm);
+  font-weight: 620;
+}
+
+.dot-simple .config-form label small {
+  color: var(--muted);
+  font-size: var(--t-tiny);
+  font-weight: 400;
+}
+
+.dot-simple .config-form input,
+.dot-simple .config-form select,
+.dot-simple .config-form textarea,
+.dot-simple .dot-connection-controls select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--t-base);
+  font-weight: 400;
+  padding: var(--space-3);
+}
+
+.dot-simple .config-form textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.dot-simple .config-form input::placeholder,
+.dot-simple .config-form textarea::placeholder {
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .dot-simple .config-form input:hover,
+  .dot-simple .config-form select:hover,
+  .dot-simple .config-form textarea:hover,
+  .dot-simple .dot-connection-controls select:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+
+  .dot-simple .dot-advanced > summary:hover {
+    color: var(--accent);
+  }
+}
+
+.dot-simple .dot-connection-controls select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dot-simple .dot-send {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.dot-simple .dot-route-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  width: 100%;
+}
+
+.dot-simple .dot-field-label {
+  display: block;
+  font-size: var(--t-sm);
+  font-weight: 660;
+  color: var(--ink);
+}
+
+.dot-simple .dot-recipient,
+.dot-simple .dot-send-note,
+.dot-simple .dot-receipt-actions > span {
+  color: var(--muted);
+  font-size: var(--t-sm);
+  overflow-wrap: anywhere;
+}
+
+.dot-simple .dot-route-line > div {
+  flex: 1 1 155px;
+  min-width: 0;
+}
+
+.dot-simple .dot-status-pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: var(--space-1) var(--space-2);
+  gap: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--neutral-bg);
+  color: var(--muted);
+  font-size: var(--t-tiny);
+  font-weight: 650;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.dot-simple .dot-status-pill[data-tone="success"] {
+  color: var(--mint-text);
+  background: var(--mint);
+}
+
+.dot-simple .dot-status-pill[data-tone="active"],
+.dot-simple .dot-status-pill[data-tone="warning"] {
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+}
+
+.dot-simple .dot-status-pill[data-tone="error"] {
+  color: var(--fail-ink);
+  background: var(--fail-bg);
+}
+
+.dot-simple .dot-send-button {
+  min-height: 44px;
+  padding-inline: var(--space-5);
+}
+
+.dot-simple .dot-unavailable {
+  padding: var(--space-3) var(--space-4);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-size: var(--t-sm);
+  border-radius: var(--radius-md);
+  width: 100%;
+}
+
+.dot-simple .dot-unavailable .link-button {
+  padding-inline: 0;
+}
+
+.dot-simple .dot-advanced {
+  padding-block: var(--space-2);
+}
+
+.dot-simple .dot-advanced > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--t-sm);
+  font-weight: 630;
+  list-style: none;
+}
+
+.dot-simple .dot-advanced > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dot-simple .dot-advanced > summary::before {
+  content: "›";
+  color: var(--muted);
+  font-size: var(--t-lg);
+  line-height: 1;
+  flex: none;
+}
+
+.dot-simple .dot-advanced[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.dot-simple .dot-advanced > summary small {
+  margin-inline-start: auto;
+  font-size: var(--t-tiny);
+  font-weight: 500;
+  color: var(--muted);
+  text-align: end;
+}
+
+.dot-simple .dot-advanced-body {
+  display: grid;
+  gap: var(--space-3);
+  border-top: 1px solid var(--line);
+  padding: var(--space-4) 0 var(--space-2);
+}
+
+.dot-simple .dot-advanced-body > small,
+.dot-simple .dot-advanced-body p {
+  max-width: 75ch;
+  font-size: var(--t-sm);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.dot-simple .dot-connection-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.dot-simple .dot-connection-controls button {
+  min-height: 44px;
+}
+
+.dot-simple .dot-manual-route {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+.dot-simple .dot-manual-route small {
+  flex: 1 1 220px;
+}
+
+.dot-simple .dot-advanced .small-details,
+.dot-simple .dot-receipt-envelope {
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--line);
+}
+
+.dot-simple .dot-advanced .small-details summary,
+.dot-simple .dot-receipt-envelope summary {
+  font-size: var(--t-sm);
+  font-weight: 560;
+  color: var(--ink);
+}
+
+.dot-simple .answer {
+  font-family: var(--font-mono);
+  font-size: var(--t-tiny);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--neutral-bg);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  margin: var(--space-2) 0;
+}
+
+.dot-simple .dot-question-record {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.dot-simple .dot-question-record p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--t-base);
+}
+
+.dot-simple .dot-delivery-note {
+  display: grid;
+  gap: var(--space-1);
+  background: var(--neutral-bg);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--t-sm);
+  overflow-wrap: anywhere;
+}
+
+.dot-simple .dot-delivery-note[data-tone="error"] {
+  background: var(--fail-bg);
+  color: var(--fail-ink);
+}
+
+.dot-simple .dot-delivery-note[data-tone="warning"] {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.dot-simple .dot-delivery-note[data-tone="success"] {
+  background: var(--mint);
+  color: var(--mint-text);
+}
+
+.dot-simple .dot-delivery-note small {
+  display: block;
+  font-size: var(--t-tiny);
+}
+
+.dot-simple .dot-receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dot-simple .dot-receipt-footer {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
+}
+
+.dot-simple .dot-receipt-footer button {
+  padding-inline: 0;
+}
+
+.dot-simple .dot-history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dot-simple .dot-history-list > li {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) 0;
+}
+
+.dot-simple .dot-history-list > li:last-child {
+  padding-bottom: 0;
+}
+
+.dot-simple .dot-history-text {
+  min-width: 0;
+}
+
+.dot-simple .dot-history-text small {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: var(--t-tiny);
+  overflow-wrap: anywhere;
+}
+
+.dot-simple .dot-history-selected .dot-row-question {
+  color: var(--accent);
+}
+
+.dot-simple .dot-history-list .dot-status-pill {
+  justify-self: start;
+}
+
+@media (max-width: 660px) {
+  .dot-simple .dot-connection-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dot-simple .dot-history-list > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .dot-simple .dot-history-list .dot-history-text {
+    grid-column: 1 / -1;
+  }
+
+  .dot-simple .dot-history-list button {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .dot-simple .dot-send-button {
+    width: 100%;
+  }
+
+  .dot-simple .dot-advanced > summary small {
+    display: none;
+  }
+}
+
+/* Keep the form and latest task heading within a laptop's work area. */
+.dot-simple { gap: var(--space-3); }
+.dot-simple .dot-request-panel .config-form { gap: var(--space-3); }
+.dot-simple .dot-request-panel textarea { min-height: 104px; }
+.dot-simple .dot-request-panel .dot-send-note { max-width: 74ch; }
